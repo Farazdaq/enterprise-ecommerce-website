@@ -86,12 +86,11 @@ This repository contains the source code, technical documentation, deployment co
 
 | Application | Description | Status |
 |---|---|---|
-| ![Web](https://img.shields.io/badge/Web-Application-blue?style=flat-square) | [Describe web application purpose] | ![Active](https://img.shields.io/badge/Status-Active-success?style=flat-square) |
-| ![Mobile](https://img.shields.io/badge/Mobile-Application-green?style=flat-square) | [Describe mobile application purpose] | ![In Progress](https://img.shields.io/badge/Status-In%20Progress-yellow?style=flat-square) |
-| ![Backend](https://img.shields.io/badge/Backend-API-orange?style=flat-square) | [Describe backend/API purpose] | ![Active](https://img.shields.io/badge/Status-Active-success?style=flat-square) |
-| ![Admin](https://img.shields.io/badge/Admin-Dashboard-purple?style=flat-square) | [Describe admin dashboard purpose] | ![Planned](https://img.shields.io/badge/Status-Planned-lightgrey?style=flat-square) |
+| ![Corporate Website](https://img.shields.io/badge/Web-Corporate%20Website-blue?style=flat-square) | Public website presenting NOVAHAUS, company information, brands, services, and news. | ![Planned](https://img.shields.io/badge/Status-Planned-lightgrey?style=flat-square) |
+| ![Online Store](https://img.shields.io/badge/eCommerce-Online%20Store-purple?style=flat-square) | WooCommerce storefront for products, shopping carts, checkout, payments, and orders. | ![Planned](https://img.shields.io/badge/Status-Planned-lightgrey?style=flat-square) |
+| ![Customer Portal](https://img.shields.io/badge/Customer-Portal-green?style=flat-square) | Customer accounts, profiles, order history, wishlists, returns, and support. | ![Planned](https://img.shields.io/badge/Status-Planned-lightgrey?style=flat-square) |
+| ![Admin Dashboard](https://img.shields.io/badge/Admin-Dashboard-orange?style=flat-square) | Centralized management of products, inventory, orders, customers, marketing, and reports. | ![Planned](https://img.shields.io/badge/Status-Planned-lightgrey?style=flat-square) |
 
-> Replace placeholders with actual application names, descriptions, and statuses.
 
 ---
 
