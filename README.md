@@ -1,6 +1,6 @@
 <div align="center">
 
-# [Project Name]
+# Modern Enterprise Ecommerce Platform
 
 ### [Professional Project Tagline]
 
