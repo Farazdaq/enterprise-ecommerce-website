@@ -112,16 +112,38 @@ All core project documentation is centralized below for structured navigation an
 
 # Core Features
 
-<!-- Replace placeholders with actual platform capabilities -->
+### Corporate Website
+- Company Information & Brand Presentation
+- Corporate Pages & Content Management
+- News, Blogs & Announcements
+- Careers & Contact Management
+- SEO & Multilingual Support
 
-- [Authentication & Authorization]
-- [Analytics Dashboard]
-- [Real-time Synchronization]
-- [Responsive Cross-platform Interface]
-- [Modular Scalable Architecture]
-- [Notifications & Events]
-- [API Integrations]
-- [Role-based Access Control]
+### Online Store
+- Product Catalog & Product Management
+- Product Search, Filtering & Comparison
+- Shopping Cart & Checkout
+- Payment & Shipping Integration
+- Promotions, Discounts & Coupons
+- Inventory & Order Management
+
+### Customer Portal
+- Customer Registration & Authentication
+- Profile & Address Management
+- Order History & Tracking
+- Wishlist & Saved Products
+- Returns, Refunds & Support
+- Customer Notifications & Updates
+
+### Admin Dashboard
+- Centralized Business Administration
+- Product & Inventory Management
+- Order & Customer Management
+- Sales Analytics & Business Reports
+- Marketing & Promotion Management
+- User Roles & Access Permissions
+- Payment & Shipping Configuration
+- Platform Settings & Integrations
 
 ---
 
@@ -131,9 +153,10 @@ All core project documentation is centralized below for structured navigation an
 
 | Technology | Purpose |
 |---|---|
-| [Frontend Framework] | [Describe usage] |
-| [State Management] | [Describe usage] |
-| [Styling Framework] | [Describe usage] |
+| WordPress Theme | Corporate website, storefront layouts, and page presentation |
+| HTML5 | Semantic structure for pages and reusable components |
+| CSS3 | Responsive layouts, styling, and visual design |
+| JavaScript | Interactive components and dynamic frontend functionality |
 
 ---
 
@@ -141,9 +164,12 @@ All core project documentation is centralized below for structured navigation an
 
 | Technology | Purpose |
 |---|---|
-| [Backend Framework] | [Describe usage] |
-| [Authentication] | [Describe usage] |
-| [API Architecture] | [Describe usage] |
+| WordPress | Core CMS, content management, users, and platform foundation |
+| WooCommerce | Product catalog, shopping cart, checkout, and order management |
+| PHP | Custom business logic, plugins, hooks, and integrations |
+| WordPress Authentication | Customer login, registration, and session management |
+| WordPress REST API | API endpoints and communication with external services |
+| WordPress Roles & Capabilities | Role-based access control and administrative permissions |
 
 ---
 
@@ -151,44 +177,60 @@ All core project documentation is centralized below for structured navigation an
 
 | Technology | Purpose |
 |---|---|
-| [Database] | [Describe usage] |
-| [Caching Solution] | [Describe usage] |
-| [Containerization] | [Describe usage] |
-| [CI/CD Platform] | [Describe usage] |
-
+| MySQL | Persistent storage for WordPress, WooCommerce, and business data |
+| Apache | Local web server through the XAMPP environment |
+| XAMPP | Local PHP and MySQL development environment |
+| Git | Source control and project version management |
+| WordPress Hooks & Filters | Extending platform functionality without modifying core files |
+| Custom WordPress Plugins | Modular implementation of enterprise features and business logic |
 ---
 
 # System Qualities
 
 ## Scalability
 
-- [Describe scalability approach]
-- [Describe modularization strategy]
-- [Describe horizontal scaling readiness]
+- Modular WordPress theme and plugin architecture.
+- Separation of corporate, eCommerce, customer, and administrative functionality.
+- Reusable components and extensible business logic.
+- WooCommerce extensions for growing product and order operations.
+- Architecture designed to support future performance optimization and infrastructure scaling.
 
 ---
 
 ## Security
 
-- [Describe authentication strategy]
-- [Describe data protection strategy]
-- [Describe secrets/environment handling]
+- WordPress authentication and session management.
+- Role-based access control using WordPress roles and capabilities.
+- Secure password storage and account management.
+- Input validation, sanitization, and output escaping.
+- Nonce verification for protected actions and form submissions.
+- Secure database operations using WordPress APIs and prepared queries.
+- Environment-based configuration for sensitive credentials.
+- HTTPS and secure payment processing through supported payment gateways.
 
 ---
 
 ## Maintainability
 
-- [Describe architecture standards]
-- [Describe coding conventions]
-- [Describe documentation strategy]
+- Modular development using custom WordPress plugins.
+- Separation of presentation, business logic, and data operations.
+- WordPress coding standards and PHP best practices.
+- Reusable functions, classes, and components.
+- WordPress hooks and filters for extending core functionality.
+- Structured project documentation and implementation guidelines.
+- Version control and organized source code management.
 
 ---
 
 ## Reliability
 
-- [Describe monitoring/logging]
-- [Describe fault tolerance]
-- [Describe recovery strategy]
+- WordPress and WooCommerce native error-handling mechanisms.
+- Application and server error logging.
+- Database backup and recovery procedures.
+- Validation of critical business operations.
+- Reliable payment and order processing through supported integrations.
+- Performance optimization for database queries and application resources.
+- Regular updates and compatibility testing.
 
 ---
 
@@ -196,13 +238,17 @@ All core project documentation is centralized below for structured navigation an
 
 The platform is designed to provide:
 
-- Responsive interface across devices
-- Fast navigation and interactions
-- Accessibility-focused experience
-- Consistent user flows
-- Intuitive onboarding process
+- Responsive experiences across desktop, tablet, and mobile devices.
+- Consistent navigation across all platform components.
+- Intuitive product discovery and shopping experiences.
+- Streamlined registration, checkout, and account management.
+- Accessible and user-friendly interface design.
+- Clear order status and customer notifications.
+- Efficient administrative workflows.
+- Consistent visual identity across the corporate website, online store, customer portal, and admin dashboard.
 
 ---
+
 
 # Getting Started
 
@@ -210,50 +256,114 @@ The platform is designed to provide:
 
 Install the following before running the project locally:
 
-- [Runtime Environment]
-- [Package Manager]
-- [Database]
-- [Optional Dependencies]
+- PHP 8.2 or later (compatible with your WordPress version)
+- MySQL 8.0+ or compatible MariaDB
+- Apache Web Server
+- WordPress
+- WooCommerce
+- XAMPP (recommended local development environment)
+- Git (version control)
 
-### Example
+### Recommended Development Tools
 
-- Node.js
-- npm / yarn / pnpm
-- Docker
-- PostgreSQL
+- Visual Studio Code or PhpStorm
+- phpMyAdmin (database management)
+- Postman (REST API testing)
+- Google Chrome or Microsoft Edge (browser testing)
 
 ---
 
 # Installation
 
+## 1. Clone the Repository
+
 ```bash
 git clone https://github.com/[username]/[repository-name].git
 ```
+
+## 2. Navigate to the Project Directory
 
 ```bash
 cd [repository-name]
 ```
 
-```bash
-npm install
+## 3. Set Up the Local Environment
+
+1. Install and open XAMPP.
+2. Start Apache and MySQL.
+3. Copy the WordPress project into:
+
+```text
+C:\xampp\htdocs\novahaus
 ```
+
+4. Open phpMyAdmin:
+
+```text
+http://localhost/phpmyadmin
+```
+
+5. Create a database named:
+
+```text
+novahaus_db
+```
+
+6. Configure the WordPress database connection in `wp-config.php`.
+
+Example:
+
+```php
+define('DB_NAME', 'novahaus_db');
+define('DB_USER', 'root');
+define('DB_PASSWORD', '');
+define('DB_HOST', 'localhost');
+```
+
+## 4. Install WordPress
+
+Open:
+
+```text
+http://localhost/novahaus
+```
+
+Follow the WordPress installation wizard to configure the website.
+
+## 5. Install WooCommerce
+
+1. Open the WordPress administration dashboard.
+2. Navigate to Plugins → Add New Plugin.
+3. Search for WooCommerce.
+4. Install and activate WooCommerce.
+5. Complete the initial store configuration.
 
 ---
 
-# Environment Variables
+# Environment Configuration
 
-Create a `.env` file in the project root.
+WordPress uses `wp-config.php` for core configuration.
 
-### Example
+Example:
 
-```env
-PORT=
-DATABASE_URL=
-JWT_SECRET=
-API_BASE_URL=
+```php
+// Database Configuration
+define('DB_NAME', 'novahaus_db');
+define('DB_USER', 'root');
+define('DB_PASSWORD', '');
+define('DB_HOST', 'localhost');
+
+// Database Charset
+define('DB_CHARSET', 'utf8mb4');
+define('DB_COLLATE', '');
+
+// Development Environment
+define('WP_DEBUG', true);
+define('WP_DEBUG_LOG', true);
+define('WP_DEBUG_DISPLAY', false);
 ```
 
-> Replace placeholders with actual environment variables later.
+> **Important:** These are local development settings. Production credentials must be configured securely. Never commit database passwords, API keys, or other secrets to Git.
 
 ---
 
@@ -261,26 +371,71 @@ API_BASE_URL=
 
 ## Development
 
-```bash
-npm run dev
+1. Open XAMPP Control Panel.
+2. Start Apache.
+3. Start MySQL.
+4. Open the local website:
+
+```text
+http://localhost/novahaus
 ```
 
----
+5. Access the WordPress administration dashboard:
+
+```text
+http://localhost/novahaus/wp-admin
+```
 
 ## Production
 
-```bash
-npm run build
-npm start
-```
+The production environment requires:
+
+- Compatible PHP hosting environment.
+- MySQL or compatible MariaDB database.
+- Apache or Nginx web server.
+- HTTPS configuration and SSL certificate.
+- WordPress and WooCommerce installation.
+- Production database configuration.
+- Secure file permissions and backup strategy.
 
 ---
 
 # Development Workflow
 
+## WordPress Project Structure
+
+```text
+novahaus/
+│
+├── wp-admin/
+├── wp-includes/
+│
+├── wp-content/
+│   │
+│   ├── plugins/
+│   │   └── novahaus-core/
+│   │       ├── includes/
+│   │       ├── admin/
+│   │       ├── frontend/
+│   │       ├── api/
+│   │       ├── assets/
+│   │       └── novahaus-core.php
+│   │
+│   ├── themes/
+│   │   └── novahaus-theme/
+│   │
+│   └── uploads/
+│
+└── wp-config.php
+```
+
+> This structure represents the intended custom development organization. WordPress core directories should remain unmodified.
+
+---
+
 ## Branch Naming Convention
 
-```bash
+```text
 feature/feature-name
 bugfix/issue-name
 hotfix/critical-fix
@@ -291,7 +446,7 @@ release/version-name
 
 ## Commit Convention
 
-```bash
+```text
 feat:
 fix:
 docs:
@@ -303,7 +458,7 @@ chore:
 ### Example
 
 ```bash
-git commit -m "feat: implement authentication module"
+git commit -m "feat: implement product management module"
 ```
 
 ---
@@ -330,35 +485,44 @@ git push origin feature/new-feature
 
 # Testing
 
-The project supports:
+The project testing strategy includes:
 
-- Unit Testing
-- Integration Testing
-- API Testing
-- End-to-End Testing
+- WordPress Plugin Testing
+- PHP Unit Testing
+- WooCommerce Integration Testing
+- REST API Testing
+- Database Operation Testing
+- Frontend and Responsive Testing
+- End-to-End User Flow Testing
 
-### Run Tests
+### Testing Tools
 
-```bash
-npm run test
-```
+- PHPUnit
+- WordPress Core Test Suite
+- Postman
+- Browser Developer Tools
+
+> Testing tools and automated test execution will be configured as development progresses.
 
 ---
 
 # Deployment
 
-Deployment environments may include:
+Deployment environments:
 
-- Development
+- Local Development
 - Staging
 - Production
 
-Deployment methods may include:
+Deployment requirements:
 
-- Docker
-- Cloud Infrastructure
-- VPS Hosting
-- CI/CD Pipelines
+- WordPress-compatible hosting.
+- PHP and MySQL configuration.
+- WordPress and WooCommerce deployment.
+- Database migration and synchronization.
+- Theme and plugin deployment.
+- SSL certificate and HTTPS.
+- Database and file backups.
 
 ---
 
@@ -366,13 +530,17 @@ Deployment methods may include:
 
 Security strategies implemented or planned:
 
-- JWT/OAuth Authentication
-- Input Validation
-- Rate Limiting
-- Secure API Communication
+- WordPress Authentication and Session Management
 - Role-based Access Control
-- Secrets Management
-- Secure Middleware & Headers
+- Input Validation and Sanitization
+- Output Escaping
+- WordPress Nonce Verification
+- Secure Database Queries
+- WordPress REST API Permission Checks
+- HTTPS and Secure Communication
+- Secure Payment Gateway Integration
+- Secrets and Environment Configuration
+- Regular WordPress and Plugin Updates
 
 ---
 
@@ -380,11 +548,14 @@ Security strategies implemented or planned:
 
 ## Contribution Process
 
-1. Fork the repository
-2. Create a feature branch
-3. Commit changes using standard conventions
-4. Push the branch
-5. Open a pull request
+1. Fork the repository.
+2. Create a feature branch.
+3. Implement the required functionality.
+4. Follow WordPress coding standards.
+5. Test the changes locally.
+6. Commit changes using standard conventions.
+7. Push the branch.
+8. Open a pull request.
 
 ---
 
@@ -392,10 +563,15 @@ Security strategies implemented or planned:
 
 Please ensure:
 
-- Code follows project standards
-- Documentation is updated
-- Tests are added where applicable
-- Pull requests are properly described
+- Follow WordPress and PHP coding standards.
+- Follow WordPress plugin and theme development practices.
+- Keep business logic separated from presentation.
+- Avoid modifying WordPress and WooCommerce core files.
+- Use hooks and filters for extending functionality.
+- Document custom functions, classes, and APIs.
+- Validate and sanitize user input.
+- Escape output appropriately.
+- Test changes before submitting pull requests.
 
 ---
 
@@ -403,9 +579,7 @@ Please ensure:
 
 [Specify License Here]
 
-### Example
-
-MIT License
+The project license will be defined before public distribution.
 
 ---
 
@@ -422,9 +596,10 @@ MIT License
 
 For issues, support, or feature requests:
 
-- Open a GitHub issue
-- Submit a pull request
-- Contact the maintainers
+- Open a GitHub issue.
+- Submit a pull request.
+- Contact the project maintainers.
+
 
 ---
 
