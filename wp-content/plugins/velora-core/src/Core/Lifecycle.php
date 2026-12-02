@@ -17,6 +17,8 @@ final class Lifecycle {
 		}
 
 		Options::update( 'version', VELORA_CORE_VERSION );
+		// Create tables right away, so activation errors are visible immediately.
+( new Upgrader() )->maybe_upgrade();
 		Options::update( 'flush_rewrite', 'yes' );
 
 		do_action( 'velora/lifecycle/activated' );

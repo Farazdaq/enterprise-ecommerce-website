@@ -6,7 +6,7 @@ namespace Velora\Core;
 use Velora\Shared\Support\Config;
 use Velora\Shared\Support\Logger;
 use Velora\Shared\Support\Options;
-
+use Velora\Shared\Database\Schema;
 /**
  * Version-based upgrade engine.
  *
@@ -33,13 +33,12 @@ final class Upgrader {
 	 * @return array<string, callable>
 	 */
 	private function routines(): array {
-		return array(
-			'1' => array( $this, 'upgrade_to_1' ),
-			'2' => array( $this, 'upgrade_to_2' ),
-            '3' => array( $this, 'upgrade_to_3' ),
-		);
-	}
-
+	return array(
+		'1' => array( $this, 'upgrade_to_1' ),
+		'2' => array( $this, 'upgrade_to_2' ),
+		// '3' => array( $this, 'upgrade_to_3' ),
+	);
+}
 	private function run( string $installed, string $target ): void {
 		// Lock: prevents two simultaneous requests from upgrading at once.
 		if ( get_transient( Options::LOCK_TRANSIENT ) ) {
@@ -106,10 +105,10 @@ final class Upgrader {
 	}
 
 
-    public function upgrade_to_2(): void {
-	// Succeeds.
+/** Creates the platform tables. Idempotent: dbDelta only adds what is missing. */
+public function upgrade_to_2(): void {
+	Schema::install();
 }
-
 public function upgrade_to_3(): void {
 	throw new \RuntimeException( 'Simulated failure in step 3' );
 }

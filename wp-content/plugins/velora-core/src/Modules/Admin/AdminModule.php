@@ -8,6 +8,7 @@ use Velora\Shared\Support\Config;
 use Velora\Shared\Support\Environment;
 use Velora\Shared\Support\Options;
 use Velora\Shared\Security\Capabilities;
+use Velora\Shared\Database\Schema;
 
 final class AdminModule extends AbstractModule {
 
@@ -52,6 +53,7 @@ public function boot(): void {
 }
 
 		$modules = apply_filters( 'velora/modules/status', array() );
+		$tables = Schema::status();
 
 		$$installed_at = (int) Options::get( 'installed_at', 0 );
 
@@ -72,6 +74,23 @@ $env_rows = array(
 			<h1><?php echo esc_html__( 'Velora Platform', 'velora-core' ); ?></h1>
 
 			<h2><?php esc_html_e( 'Environment', 'velora-core' ); ?></h2>
+			<h2><?php esc_html_e( 'Database', 'velora-core' ); ?></h2>
+<table class="widefat striped" style="max-width:720px">
+	<thead>
+		<tr>
+			<th><?php esc_html_e( 'Table', 'velora-core' ); ?></th>
+			<th><?php esc_html_e( 'Status', 'velora-core' ); ?></th>
+		</tr>
+	</thead>
+	<tbody>
+	<?php foreach ( $tables as $table ) : ?>
+		<tr>
+			<td><code><?php echo esc_html( $table['name'] ); ?></code></td>
+			<td><?php echo $table['exists'] ? esc_html__( 'OK', 'velora-core' ) : esc_html__( 'MISSING', 'velora-core' ); ?></td>
+		</tr>
+	<?php endforeach; ?>
+	</tbody>
+</table>
 			<table class="widefat striped" style="max-width:720px">
 				<tbody>
 				<?php foreach ( $env_rows as $label => $value ) : ?>
