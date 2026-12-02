@@ -4,6 +4,8 @@ declare( strict_types=1 );
 namespace Velora\Modules\Store;
 
 use Velora\Shared\Support\AbstractModule;
+use Velora\Shared\Support\Config;
+use Velora\Shared\Support\Environment;
 
 final class StoreModule extends AbstractModule {
 
@@ -16,11 +18,21 @@ final class StoreModule extends AbstractModule {
 	}
 
 	public function is_available(): bool {
-		return class_exists( 'WooCommerce' );
+		return Environment::has_woocommerce()
+			&& version_compare( Environment::woocommerce_version(), (string) Config::get( 'min_wc' ), '>=' );
 	}
 
 	public function unavailable_reason(): string {
-		return __( 'WooCommerce is not active.', 'velora-core' );
+		if ( ! Environment::has_woocommerce() ) {
+			return __( 'WooCommerce is not active.', 'velora-core' );
+		}
+
+		return sprintf(
+			/* translators: 1: required version, 2: installed version */
+			__( 'WooCommerce %1$s or higher is required (installed: %2$s).', 'velora-core' ),
+			(string) Config::get( 'min_wc' ),
+			Environment::woocommerce_version()
+		);
 	}
 
 	public function boot(): void {

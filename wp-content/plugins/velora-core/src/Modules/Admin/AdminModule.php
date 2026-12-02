@@ -4,6 +4,8 @@ declare( strict_types=1 );
 namespace Velora\Modules\Admin;
 
 use Velora\Shared\Support\AbstractModule;
+use Velora\Shared\Support\Config;
+use Velora\Shared\Support\Environment;
 
 final class AdminModule extends AbstractModule {
 
@@ -35,11 +37,36 @@ final class AdminModule extends AbstractModule {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
+
 		$modules = apply_filters( 'velora/modules/status', array() );
+
+		$env_rows = array(
+			__( 'Velora Core', 'velora-core' )  => (string) Config::get( 'version' ),
+			__( 'DB version', 'velora-core' )   => (string) Config::get( 'db_version' ),
+			__( 'Environment', 'velora-core' )  => Environment::type(),
+			__( 'Debug', 'velora-core' )        => Environment::is_debug() ? 'on' : 'off',
+			__( 'Debug log', 'velora-core' )    => Environment::is_debug_log() ? 'on' : 'off',
+			__( 'PHP', 'velora-core' )          => Environment::php_version(),
+			__( 'WordPress', 'velora-core' )    => Environment::wp_version(),
+			__( 'WooCommerce', 'velora-core' )  => Environment::has_woocommerce() ? Environment::woocommerce_version() : __( 'not active', 'velora-core' ),
+		);
 		?>
 		<div class="wrap">
 			<h1><?php echo esc_html__( 'Velora Platform', 'velora-core' ); ?></h1>
-			<p><?php echo esc_html( 'Core version ' . VELORA_CORE_VERSION ); ?></p>
+
+			<h2><?php esc_html_e( 'Environment', 'velora-core' ); ?></h2>
+			<table class="widefat striped" style="max-width:720px">
+				<tbody>
+				<?php foreach ( $env_rows as $label => $value ) : ?>
+					<tr>
+						<th scope="row"><?php echo esc_html( $label ); ?></th>
+						<td><?php echo esc_html( $value ); ?></td>
+					</tr>
+				<?php endforeach; ?>
+				</tbody>
+			</table>
+
+			<h2><?php esc_html_e( 'Modules', 'velora-core' ); ?></h2>
 			<table class="widefat striped" style="max-width:720px">
 				<thead>
 					<tr>
