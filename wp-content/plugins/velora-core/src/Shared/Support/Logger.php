@@ -2,6 +2,7 @@
 declare( strict_types=1 );
 
 namespace Velora\Shared\Support;
+use Velora\Shared\Helpers\Paths;
 
 /**
  * Leveled logger.
@@ -127,7 +128,7 @@ final class Logger {
 		$data = array(
 			'class'   => get_class( $e ),
 			'message' => $e->getMessage(),
-			'file'    => self::relative_path( $e->getFile() ),
+			'file'    => Paths::relative( $e->getFile() ),
 			'line'    => $e->getLine(),
 		);
 

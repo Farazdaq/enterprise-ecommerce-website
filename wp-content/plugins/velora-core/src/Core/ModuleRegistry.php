@@ -4,9 +4,13 @@ declare( strict_types=1 );
 namespace Velora\Core;
 
 use Velora\Shared\Contracts\ModuleInterface;
+use Velora\Shared\Contracts\ModuleState;
 use Velora\Shared\Exceptions\ModuleException;
 use Velora\Shared\Support\Logger;
 
+/**
+ * Holds modules and boots them safely. One failing module never takes the site down.
+ */
 final class ModuleRegistry {
 
 	/** @var array<string, ModuleInterface> */
@@ -16,6 +20,7 @@ final class ModuleRegistry {
 	private array $status = array();
 
 	public function __construct() {
+		// Read-only status feed so modules (e.g. Admin) don't need to know the registry class.
 		add_filter( 'velora/modules/status', array( $this, 'get_status' ) );
 	}
 
@@ -38,39 +43,45 @@ final class ModuleRegistry {
 
 	public function boot_all(): void {
 		foreach ( $this->modules as $id => $module ) {
-			$entry = array( 'state' => 'active', 'reason' => '' );
-
 			if ( ! $module->is_available() ) {
-				$entry['state']      = 'skipped';
-				$this->status[ $id ] = $entry;
-				// catch branch
-Logger::error(
-	'Module {module} failed to boot.',
-	array(
-		'module'    => $id,
-		'exception' => $e,
-	)
-);
+				$this->status[ $id ] = array(
+					'state'  => ModuleState::SKIPPED,
+					'reason' => '', // Resolved lazily (translations load on "init").
+				);
+				Logger::info( 'Module {module} skipped: not available.', array( 'module' => $id ) );
 				continue;
 			}
+
+			$state  = ModuleState::ACTIVE;
+			$reason = '';
 
 			try {
 				$module->boot();
 				do_action( "velora/module/{$id}/booted", $module );
 			} catch ( \Throwable $e ) {
-				$entry['state']  = 'failed';
-				$entry['reason'] = $e->getMessage();
-				Logger::error( "Module {$id} failed: " . $e->getMessage() );
+				$state  = ModuleState::FAILED;
+				$reason = $e->getMessage();
+				Logger::error(
+					'Module {module} failed to boot.',
+					array(
+						'module'    => $id,
+						'exception' => $e,
+					)
+				);
 			}
 
-			$this->status[ $id ] = $entry;
+			$this->status[ $id ] = array(
+				'state'  => $state,
+				'reason' => $reason,
+			);
 		}
 	}
 
 	/**
-	 * Names are resolved here (not at boot) because translations load on "init".
+	 * Status feed. Names and reasons are translated at read time (after init).
 	 *
 	 * @param array $current Existing filter value (ignored).
+	 * @return array<string, array{name:string,state:string,reason:string}>
 	 */
 	public function get_status( $current = array() ): array {
 		$out = array();
@@ -79,7 +90,7 @@ Logger::error(
 			$out[ $id ] = array(
 				'name'   => $module->name(),
 				'state'  => $entry['state'],
-				'reason' => 'skipped' === $entry['state'] ? $module->unavailable_reason() : $entry['reason'],
+				'reason' => ModuleState::SKIPPED === $entry['state'] ? $module->unavailable_reason() : $entry['reason'],
 			);
 		}
 		return $out;

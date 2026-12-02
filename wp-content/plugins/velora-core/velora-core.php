@@ -50,21 +50,9 @@ define( 'VELORA_CORE_MIN_WC', '8.0' ); // Soft requirement: only the Store modul
 define( 'VELORA_CORE_DB_VERSION', '1' );
 
 /**
- * PSR-4 autoloader: Velora\Foo\Bar -> src/Foo/Bar.php
+ * Class autoloader (shared with uninstall.php).
  */
-spl_autoload_register(
-	static function ( $class ) {
-		$prefix = 'Velora\\';
-		if ( strncmp( $class, $prefix, strlen( $prefix ) ) !== 0 ) {
-			return;
-		}
-		$relative = substr( $class, strlen( $prefix ) );
-		$file     = VELORA_CORE_PATH . 'src/' . str_replace( '\\', '/', $relative ) . '.php';
-		if ( is_readable( $file ) ) {
-			require_once $file;
-		}
-	}
-);
+require_once VELORA_CORE_PATH . 'src/autoload.php';
 
 /**
  * Activation: refuse to activate when hard requirements are not met.

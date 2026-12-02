@@ -3,9 +3,11 @@ declare( strict_types=1 );
 
 namespace Velora\Core;
 
+use Velora\Shared\Contracts\ModuleState;
+use Velora\Shared\Helpers\AdminNotice;
+use Velora\Shared\Security\Capabilities;
 use Velora\Shared\Support\LogStorage;
 use Velora\Shared\Support\Options;
-use Velora\Shared\Security\Capabilities;
 
 final class Plugin {
 
@@ -66,29 +68,40 @@ final class Plugin {
 	 * Warn administrators about failed upgrades and skipped or failed modules.
 	 */
 	public function render_notices(): void {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! Capabilities::can( Capabilities::MANAGE_PLATFORM ) ) {
 			return;
 		}
 
 		$upgrade_error = (string) Options::get( 'upgrade_error', '' );
 		if ( '' !== $upgrade_error ) {
-			printf(
-				'<div class="notice notice-error"><p><strong>Velora:</strong> database upgrade failed. %s</p></div>',
-				esc_html( $upgrade_error )
+			AdminNotice::render(
+				AdminNotice::ERROR,
+				sprintf(
+					/* translators: %s: error message */
+					__( 'Database upgrade failed. %s', 'velora-core' ),
+					$upgrade_error
+				),
+				'Velora'
 			);
 		}
 
 		foreach ( $this->registry->get_status() as $module ) {
-			if ( 'active' === $module['state'] ) {
+			if ( ModuleState::ACTIVE === $module['state'] ) {
 				continue;
 			}
 
-			printf(
-				'<div class="notice notice-%1$s"><p><strong>Velora:</strong> %2$s module is %3$s. %4$s</p></div>',
-				'failed' === $module['state'] ? 'error' : 'warning',
-				esc_html( $module['name'] ),
-				esc_html( $module['state'] ),
-				esc_html( $module['reason'] )
+			AdminNotice::render(
+				ModuleState::FAILED === $module['state'] ? AdminNotice::ERROR : AdminNotice::WARNING,
+				trim(
+					sprintf(
+						/* translators: 1: module name, 2: module state, 3: reason */
+						__( '%1$s module is %2$s. %3$s', 'velora-core' ),
+						$module['name'],
+						$module['state'],
+						$module['reason']
+					)
+				),
+				'Velora'
 			);
 		}
 	}
