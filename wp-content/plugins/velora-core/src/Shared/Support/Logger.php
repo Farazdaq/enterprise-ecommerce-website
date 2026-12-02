@@ -14,8 +14,8 @@ final class Logger {
 	}
 
 	private static function write( string $level, string $message ): void {
-		if ( defined( 'WP_DEBUG' ) && WP_DEBUG && defined( 'WP_DEBUG_LOG' ) && WP_DEBUG_LOG ) {
-			error_log( sprintf( '[VELORA][%s] %s', $level, $message ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+		if ( Environment::is_debug_log() ) {
+			error_log( sprintf( '[VELORA][%s][%s] %s', Environment::type(), $level, $message ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 		}
 	}
 }
