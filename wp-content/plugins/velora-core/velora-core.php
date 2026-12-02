@@ -47,7 +47,7 @@ define( 'VELORA_CORE_MIN_WC', '8.0' ); // Soft requirement: only the Store modul
  * ---------------------------------------------------------------------
  * Bump when the database schema changes. Used by upgrade routines later.
  */
-define( 'VELORA_CORE_DB_VERSION', '1' );
+define( 'VELORA_CORE_DB_VERSION', '2' );
 
 /**
  * Class autoloader (shared with uninstall.php).

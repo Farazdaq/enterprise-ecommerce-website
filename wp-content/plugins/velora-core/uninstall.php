@@ -28,7 +28,14 @@ function velora_core_uninstall_site() {
 	wp_clear_scheduled_hook( \Velora\Shared\Support\LogStorage::CRON_HOOK );
 	\Velora\Shared\Support\LogStorage::delete_everything();
 
-	// Later issues add here: custom tables (#11), user meta.
+	// Custom tables. A failure here must not stop the rest of the cleanup.
+try {
+	\Velora\Shared\Database\Schema::drop_all();
+} catch ( \Throwable $e ) {
+	unset( $e );
+}
+
+// Later issues add here: user meta.
 }
 
 if ( is_multisite() ) {
