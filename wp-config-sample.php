@@ -89,6 +89,7 @@ define( 'WP_DEBUG', true );
 define( 'WP_DEBUG_LOG', true );
 define( 'WP_DEBUG_DISPLAY', false );
 define( 'WP_ENVIRONMENT_TYPE', 'local' );
+define( 'VELORA_REMOVE_DATA_ON_UNINSTALL', true );
 
 /* Add any custom values between this line and the "stop editing" line. */
 
