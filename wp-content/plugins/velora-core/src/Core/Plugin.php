@@ -5,6 +5,7 @@ namespace Velora\Core;
 
 use Velora\Shared\Support\LogStorage;
 use Velora\Shared\Support\Options;
+use Velora\Shared\Security\Capabilities;
 
 final class Plugin {
 

@@ -7,6 +7,7 @@ use Velora\Shared\Support\AbstractModule;
 use Velora\Shared\Support\Config;
 use Velora\Shared\Support\Environment;
 use Velora\Shared\Support\Options;
+use Velora\Shared\Security\Capabilities;
 
 final class AdminModule extends AbstractModule {
 
@@ -27,7 +28,7 @@ public function boot(): void {
 	add_menu_page(
 		__( 'Velora', 'velora-core' ),
 		__( 'Velora', 'velora-core' ),
-		'manage_options',
+		Capabilities::wp_capability( Capabilities::MANAGE_PLATFORM ),
 		'velora',
 		array( $this, 'render_page' ),
 		'dashicons-admin-multisite',
@@ -39,16 +40,16 @@ public function boot(): void {
 		'velora',
 		__( 'Overview', 'velora-core' ),
 		__( 'Overview', 'velora-core' ),
-		'manage_options',
+		Capabilities::wp_capability( Capabilities::MANAGE_PLATFORM ),
 		'velora',
 		array( $this, 'render_page' )
 	);
 }
 
 	public function render_page(): void {
-		if ( ! current_user_can( 'manage_options' ) ) {
-			return;
-		}
+	if ( ! Capabilities::can( Capabilities::MANAGE_PLATFORM ) ) {
+	return;
+}
 
 		$modules = apply_filters( 'velora/modules/status', array() );
 
