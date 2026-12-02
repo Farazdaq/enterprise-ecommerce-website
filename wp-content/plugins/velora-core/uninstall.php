@@ -16,9 +16,8 @@ if ( ! defined( 'VELORA_REMOVE_DATA_ON_UNINSTALL' ) || true !== VELORA_REMOVE_DA
 	return;
 }
 
-// The plugin is not loaded during uninstall, so load what we need directly.
-require_once __DIR__ . '/src/Shared/Support/Options.php';
-require_once __DIR__ . '/src/Shared/Support/LogStorage.php';
+// The plugin is not loaded during uninstall: use the same autoloader the plugin uses.
+require_once __DIR__ . '/src/autoload.php';
 
 function velora_core_uninstall_site() {
 	foreach ( \Velora\Shared\Support\Options::names() as $option_name ) {

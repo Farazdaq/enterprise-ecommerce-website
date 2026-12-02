@@ -103,7 +103,7 @@ final class LogsPage {
 						);
 						?>
 						<a href="<?php echo esc_url( $url ); ?>" class="button <?php echo $file['name'] === $selected ? 'button-primary' : ''; ?>">
-							<?php echo esc_html( substr( $file['name'], 7, 10 ) . ' (' . size_format( $file['size'] ) . ')' ); ?>
+							<?php echo esc_html( $file['date'] . ' (' . size_format( $file['size'] ) . ')' ); ?>
 						</a>
 					<?php endforeach; ?>
 				</p>

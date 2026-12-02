@@ -3,9 +3,11 @@ declare( strict_types=1 );
 
 namespace Velora\Shared\Support;
 
+use Velora\Shared\Helpers\Filesystem;
+use Velora\Shared\Helpers\Paths;
+
 /**
- * Where and how logs are stored on disk.
- * Depends only on WordPress functions used inside methods, so uninstall.php can load it alone.
+ * Where and how logs are stored on disk. The only class that knows the log file name format.
  */
 final class LogStorage {
 
@@ -18,7 +20,7 @@ final class LogStorage {
 	public static function directory(): string {
 		$uploads = wp_upload_dir( null, false );
 		$base    = ! empty( $uploads['basedir'] ) ? $uploads['basedir'] : WP_CONTENT_DIR . '/uploads';
-		$dir     = wp_normalize_path( $base ) . '/' . self::DIR_NAME;
+		$dir     = Paths::join( $base, self::DIR_NAME );
 
 		/**
 		 * Lets production move logs outside the web root.
@@ -27,23 +29,20 @@ final class LogStorage {
 		return rtrim( (string) apply_filters( 'velora/log/directory', $dir ), '/\\' );
 	}
 
-	/** Creates the directory with web-access protection. Returns true if writable. */
+	/** Creates the directory (protected against web access on first creation). */
 	private static function ensure_directory(): bool {
-		$dir = self::directory();
+		$dir    = self::directory();
+		$is_new = ! is_dir( $dir );
 
-		if ( ! is_dir( $dir ) ) {
-			if ( ! wp_mkdir_p( $dir ) ) {
-				return false;
-			}
-			// Silence directory listings and block direct downloads (Apache).
-			@file_put_contents( $dir . '/index.php', "<?php\n// Silence is golden.\n" ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-			@file_put_contents(                                                         // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-				$dir . '/.htaccess',
-				"<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n"
-			);
+		if ( ! Filesystem::ensure_directory( $dir ) ) {
+			return false;
 		}
 
-		return is_writable( $dir );
+		if ( $is_new ) {
+			Filesystem::protect_directory( $dir );
+		}
+
+		return true;
 	}
 
 	/** One file per UTC day. A salted hash makes the file name unguessable. */
@@ -64,23 +63,24 @@ final class LogStorage {
 			return false;
 		}
 
-		$path = self::directory() . '/' . self::current_file_name();
-
-		return false !== @file_put_contents( $path, $line . PHP_EOL, FILE_APPEND | LOCK_EX ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+		return Filesystem::append(
+			Paths::join( self::directory(), self::current_file_name() ),
+			$line . PHP_EOL
+		);
 	}
 
 	/**
-	 * @return array<int, array{name:string,size:int,modified:int}> Newest first.
+	 * @return array<int, array{name:string,date:string,size:int,modified:int}> Newest first.
 	 */
 	public static function files(): array {
 		$files = array();
-		$paths = glob( self::directory() . '/velora-*.log' );
 
-		foreach ( $paths ? $paths : array() as $path ) {
+		foreach ( Filesystem::matching( Paths::join( self::directory(), 'velora-*.log' ) ) as $path ) {
 			$name = basename( $path );
 			if ( self::is_valid_name( $name ) ) {
 				$files[] = array(
 					'name'     => $name,
+					'date'     => substr( $name, 7, 10 ), // YYYY-MM-DD, straight from the name format.
 					'size'     => (int) filesize( $path ),
 					'modified' => (int) filemtime( $path ),
 				);
@@ -98,7 +98,7 @@ final class LogStorage {
 	}
 
 	/**
-	 * Last N lines of a file, oldest first. Reads at most 256 KB from the end.
+	 * Last N lines of a log file, oldest first.
 	 *
 	 * @return string[]
 	 */
@@ -107,37 +107,14 @@ final class LogStorage {
 			return array();
 		}
 
-		$path = self::directory() . '/' . $name;
-		if ( ! is_readable( $path ) ) {
-			return array();
-		}
-
-		$size   = (int) filesize( $path );
-		$length = min( $size, 262144 );
-		$handle = fopen( $path, 'rb' );
-		if ( false === $handle ) {
-			return array();
-		}
-
-		fseek( $handle, $size - $length );
-		$chunk = (string) fread( $handle, $length );
-		fclose( $handle );
-
-		$lines = preg_split( '/\r\n|\r|\n/', trim( $chunk ) );
-		$lines = false === $lines ? array() : $lines;
-
-		if ( $length < $size ) {
-			array_shift( $lines ); // First line is probably cut in half.
-		}
-
-		return array_slice( $lines, -$max_lines );
+		return Filesystem::tail( Paths::join( self::directory(), $name ), $max_lines );
 	}
 
 	/** Deletes every log file. Returns how many were removed. */
 	public static function clear(): int {
 		$count = 0;
 		foreach ( self::files() as $file ) {
-			if ( @unlink( self::directory() . '/' . $file['name'] ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+			if ( Filesystem::delete( Paths::join( self::directory(), $file['name'] ) ) ) {
 				++$count;
 			}
 		}
@@ -151,7 +128,7 @@ final class LogStorage {
 
 		foreach ( self::files() as $file ) {
 			if ( $file['modified'] < $cutoff ) {
-				@unlink( self::directory() . '/' . $file['name'] ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+				Filesystem::delete( Paths::join( self::directory(), $file['name'] ) );
 			}
 		}
 	}
@@ -167,13 +144,8 @@ final class LogStorage {
 		self::clear();
 
 		$dir = self::directory();
-		foreach ( array( '/index.php', '/.htaccess' ) as $extra ) {
-			if ( is_file( $dir . $extra ) ) {
-				@unlink( $dir . $extra ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-			}
-		}
-		if ( is_dir( $dir ) ) {
-			@rmdir( $dir ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-		}
+		Filesystem::delete( Paths::join( $dir, 'index.php' ) );
+		Filesystem::delete( Paths::join( $dir, '.htaccess' ) );
+		Filesystem::remove_directory( $dir );
 	}
 }

@@ -3,6 +3,7 @@ declare( strict_types=1 );
 
 namespace Velora\Core;
 
+use Velora\Shared\Helpers\Paths;
 use Velora\Shared\Support\Logger;
 
 /**
@@ -36,8 +37,7 @@ final class ErrorHandler {
 		}
 
 		// Only our own files. Other plugins' fatals are not our business.
-		$file = wp_normalize_path( (string) $error['file'] );
-		if ( 0 !== strpos( $file, wp_normalize_path( VELORA_CORE_PATH ) ) ) {
+		if ( ! Paths::is_inside( (string) $error['file'], VELORA_CORE_PATH ) ) {
 			return;
 		}
 
@@ -45,7 +45,7 @@ final class ErrorHandler {
 			'Fatal error: {message}',
 			array(
 				'message' => $error['message'],
-				'file'    => Logger::relative_path( $file ),
+				'file'    => Paths::relative( (string) $error['file'] ),
 				'line'    => $error['line'],
 			)
 		);
