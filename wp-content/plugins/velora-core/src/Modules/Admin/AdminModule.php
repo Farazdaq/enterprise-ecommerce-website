@@ -6,6 +6,7 @@ namespace Velora\Modules\Admin;
 use Velora\Shared\Support\AbstractModule;
 use Velora\Shared\Support\Config;
 use Velora\Shared\Support\Environment;
+use Velora\Shared\Support\Options;
 
 final class AdminModule extends AbstractModule {
 
@@ -17,21 +18,32 @@ final class AdminModule extends AbstractModule {
 		return __( 'Admin Dashboard', 'velora-core' );
 	}
 
-	public function boot(): void {
-		add_action( 'admin_menu', array( $this, 'register_menu' ) );
-	}
+public function boot(): void {
+	add_action( 'admin_menu', array( $this, 'register_menu' ) );
+	( new LogsPage() )->register();
+}
 
 	public function register_menu(): void {
-		add_menu_page(
-			__( 'Velora', 'velora-core' ),
-			__( 'Velora', 'velora-core' ),
-			'manage_options',
-			'velora',
-			array( $this, 'render_page' ),
-			'dashicons-admin-multisite',
-			3
-		);
-	}
+	add_menu_page(
+		__( 'Velora', 'velora-core' ),
+		__( 'Velora', 'velora-core' ),
+		'manage_options',
+		'velora',
+		array( $this, 'render_page' ),
+		'dashicons-admin-multisite',
+		3
+	);
+
+	// Rename the auto-created first submenu from "Velora" to "Overview".
+	add_submenu_page(
+		'velora',
+		__( 'Overview', 'velora-core' ),
+		__( 'Overview', 'velora-core' ),
+		'manage_options',
+		'velora',
+		array( $this, 'render_page' )
+	);
+}
 
 	public function render_page(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
@@ -40,16 +52,20 @@ final class AdminModule extends AbstractModule {
 
 		$modules = apply_filters( 'velora/modules/status', array() );
 
-		$env_rows = array(
-			__( 'Velora Core', 'velora-core' )  => (string) Config::get( 'version' ),
-			__( 'DB version', 'velora-core' )   => (string) Config::get( 'db_version' ),
-			__( 'Environment', 'velora-core' )  => Environment::type(),
-			__( 'Debug', 'velora-core' )        => Environment::is_debug() ? 'on' : 'off',
-			__( 'Debug log', 'velora-core' )    => Environment::is_debug_log() ? 'on' : 'off',
-			__( 'PHP', 'velora-core' )          => Environment::php_version(),
-			__( 'WordPress', 'velora-core' )    => Environment::wp_version(),
-			__( 'WooCommerce', 'velora-core' )  => Environment::has_woocommerce() ? Environment::woocommerce_version() : __( 'not active', 'velora-core' ),
-		);
+		$$installed_at = (int) Options::get( 'installed_at', 0 );
+
+$env_rows = array(
+	__( 'Velora Core', 'velora-core' )        => (string) Config::get( 'version' ),
+	__( 'DB version (code)', 'velora-core' )  => (string) Config::get( 'db_version' ),
+	__( 'DB version (stored)', 'velora-core' ) => (string) Options::get( 'db_version', '0' ),
+	__( 'Installed at', 'velora-core' )       => $installed_at ? wp_date( 'Y-m-d H:i', $installed_at ) : '-',
+	__( 'Environment', 'velora-core' )        => Environment::type(),
+	__( 'Debug', 'velora-core' )              => Environment::is_debug() ? 'on' : 'off',
+	__( 'Debug log', 'velora-core' )          => Environment::is_debug_log() ? 'on' : 'off',
+	__( 'PHP', 'velora-core' )                => Environment::php_version(),
+	__( 'WordPress', 'velora-core' )          => Environment::wp_version(),
+	__( 'WooCommerce', 'velora-core' )        => Environment::has_woocommerce() ? Environment::woocommerce_version() : __( 'not active', 'velora-core' ),
+);
 		?>
 		<div class="wrap">
 			<h1><?php echo esc_html__( 'Velora Platform', 'velora-core' ); ?></h1>

@@ -43,7 +43,14 @@ final class ModuleRegistry {
 			if ( ! $module->is_available() ) {
 				$entry['state']      = 'skipped';
 				$this->status[ $id ] = $entry;
-				Logger::info( "Module {$id} skipped: unavailable." );
+				// catch branch
+Logger::error(
+	'Module {module} failed to boot.',
+	array(
+		'module'    => $id,
+		'exception' => $e,
+	)
+);
 				continue;
 			}
 

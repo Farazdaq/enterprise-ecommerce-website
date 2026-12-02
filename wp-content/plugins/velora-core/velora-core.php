@@ -69,6 +69,9 @@ spl_autoload_register(
 /**
  * Activation: refuse to activate when hard requirements are not met.
  */
+/**
+ * Activation: refuse when hard requirements are not met, otherwise set up.
+ */
 function velora_core_activate() {
 	$requirements = new \Velora\Core\Requirements();
 	if ( ! $requirements->met() ) {
@@ -79,8 +82,18 @@ function velora_core_activate() {
 			array( 'back_link' => true )
 		);
 	}
+
+	\Velora\Core\Lifecycle::activate();
 }
 register_activation_hook( __FILE__, 'velora_core_activate' );
+
+/**
+ * Deactivation: clean temporary state only.
+ */
+function velora_core_deactivate() {
+	\Velora\Core\Lifecycle::deactivate();
+}
+register_deactivation_hook( __FILE__, 'velora_core_deactivate' );
 
 /**
  * Runtime: start the platform only if requirements are still met.
